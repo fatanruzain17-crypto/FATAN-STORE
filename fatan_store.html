@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FATAN STORE — Fashion Store</title>
+<style>
+:root{--black:#111;--gray:#777;--light:#f5f5f5;--line:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black);background:#fff}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}.navlinks{display:flex;gap:22px;font-size:13px}.navlinks a{color:#222;text-decoration:none}
+.cartbtn,.btn{border:0;background:#111;color:white;padding:12px 17px;cursor:pointer;font-weight:700;border-radius:3px}
+.hero{background:#111;color:#fff;padding:70px 22px}.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#bbb}.hero h1{font-size:clamp(40px,7vw,76px);line-height:.98;margin:18px 0}.hero p{color:#ccc;line-height:1.7;max-width:480px}
+.hero-art{min-height:280px;background:linear-gradient(135deg,#444,#111);display:flex;align-items:center;justify-content:center;border:1px solid #555}
+.hero-art span{font-size:clamp(65px,12vw,125px);font-weight:900;letter-spacing:-8px;color:#eee}
+main{max-width:1150px;margin:auto;padding:55px 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+h2{font-size:30px;margin:0 0 8px}.muted{color:var(--gray);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+input,select{border:1px solid #ddd;padding:12px 13px;font-size:14px;background:#fff;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{border:1px solid var(--line);padding:10px}
+.product-art{height:220px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:68px}
+.product h3{font-size:15px;margin:13px 0 6px}.price{font-weight:800;margin:0 0 12px}.product button{width:100%}
+.tag{font-size:10px;letter-spacing:1px;color:#777;text-transform:uppercase}
+.about{background:#f5f5f5;padding:35px;margin-top:55px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer{background:#111;color:#fff;padding:28px 22px;text-align:center;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:flex-end}.overlay.show{display:flex}
+.drawer{background:white;width:min(430px,100%);height:100%;padding:25px;overflow:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;font-size:25px;cursor:pointer}
+.cartrow{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty{display:flex;gap:8px;align-items:center}.qty button{border:1px solid #ddd;background:#fff;padding:4px 9px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:22px 0}
+.checkout{width:100%;padding:14px;background:#111;color:#fff;border:0;font-weight:700;cursor:pointer}
+.notice{font-size:12px;color:#777;line-height:1.6;margin-top:12px}
+.empty{padding:30px 0;color:#777;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr}.hero-art{min-height:190px}.about{grid-template-columns:1fr}}
+@media(max-width:480px){.navlinks{display:none}.grid{gap:10px}.product-art{height:165px;font-size:54px}.section-head{align-items:start;flex-direction:column}main{padding-top:38px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">FATAN STORE<span style="color:#999">.</span></div>
+  <nav class="navlinks"><a href="#beranda">Beranda</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a></nav>
+  <button class="cartbtn" onclick="openCart()">KERANJANG (<span id="cartCount">0</span>)</button>
+</div></header>
+<section class="hero" id="beranda"><div class="hero-inner">
+  <div><div class="eyebrow">SIMPLE • CLEAN • EVERYDAY</div><h1>STYLE<br>YOUR WAY.</h1>
+  <p>Temukan gaya favoritmu di FATAN STORE. Pilihan fashion simpel dan nyaman untuk menemani aktivitas setiap hari.</p>
+  <a href="#produk"><button class="btn">BELANJA SEKARANG</button></a></div>
+  <div class="hero-art"><span>FS.</span></div>
+</div></section>
+<main id="produk">
+  <div class="section-head"><div><div class="eyebrow" style="color:#777">PILIHAN KAMI</div><h2>Produk pilihan</h2><div class="muted">Temukan item favoritmu.</div></div></div>
+  <div class="tools"><input id="search" placeholder="Cari nama produk..." oninput="renderProducts()">
+  <select id="category" onchange="renderProducts()"><option value="Semua">Semua kategori</option><option>Kaos</option><option>Kemeja</option><option>Hoodie</option><option>Celana</option></select></div>
+  <div class="grid" id="products"></div>
+  <section class="about" id="tentang"><div><div class="eyebrow" style="color:#777">KENALAN DENGAN KAMI</div><h2>FATAN STORE.</h2><p class="muted">Toko fashion online dengan pilihan gaya modern, simpel, dan mudah dipadukan. Terima kasih sudah berbelanja!</p></div>
+  <div><h3>Informasi toko</h3><p class="muted">Jam layanan: Setiap hari<br>Pemesanan: Melalui keranjang belanja<br>WhatsApp: Belum tersedia</p></div></section>
+</main>
+<footer>© 2026 FATAN STORE. Semua hak dilindungi.</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+  <div class="drawer-head"><h2>Keranjang belanja</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div><div class="total"><span>Total</span><span id="total">Rp0</span></div>
+  <button class="checkout" onclick="checkout()">BUAT RINGKASAN PESANAN</button>
+  <div class="notice">Nomor WhatsApp toko belum ditambahkan. Tombol ini akan menampilkan ringkasan pesanan yang bisa kamu salin.</div>
+  <div id="summary" class="notice"></div>
+</aside></div>
+<script>
+const products=[
+{id:1,name:"Kaos Basic Premium",category:"Kaos",price:85000,emoji:"👕"},
+{id:2,name:"Kaos Oversize",category:"Kaos",price:99000,emoji:"👕"},
+{id:3,name:"Kemeja Casual",category:"Kemeja",price:145000,emoji:"👔"},
+{id:4,name:"Kemeja Polos",category:"Kemeja",price:135000,emoji:"👔"},
+{id:5,name:"Hoodie Minimalis",category:"Hoodie",price:185000,emoji:"🧥"},
+{id:6,name:"Hoodie Basic",category:"Hoodie",price:175000,emoji:"🧥"},
+{id:7,name:"Celana Cargo",category:"Celana",price:160000,emoji:"👖"},
+{id:8,name:"Celana Casual",category:"Celana",price:150000,emoji:"👖"}
+];
+let cart={};
+const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+ const list=products.filter(p=>(cat==="Semua"||p.category===cat)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-art">${p.emoji}</div><div class="tag">${p.category}</div><h3>${p.name}</h3><div class="price">${rupiah(p.price)}</div><button class="btn" onclick="addToCart(${p.id})">+ TAMBAH</button></article>`).join("")||'<p class="muted">Produk tidak ditemukan.</p>';
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const entries=Object.entries(cart).filter(([id,qty])=>qty>0);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);return `<div class="cartrow"><div><b>${p.name}</b><br>${rupiah(p.price)} × ${qty}</div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${qty}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Keranjang masih kosong.</div>';
+ const total=entries.reduce((s,[id,qty])=>s+products.find(p=>p.id==id).price*qty,0);document.getElementById("total").textContent=rupiah(total);
+ document.getElementById("summary").textContent="";
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("overlay").classList.add("show");updateCart()}
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function checkout(){
+ const entries=Object.entries(cart).filter(([id,qty])=>qty>0);if(!entries.length){document.getElementById("summary").textContent="Tambahkan produk ke keranjang terlebih dahulu.";return}
+ let lines=entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);return `${p.name} x${qty} — ${rupiah(p.price*qty)}`});
+ let total=entries.reduce((s,[id,qty])=>s+products.find(p=>p.id==id).price*qty,0);
+ let txt="PESANAN FATAN STORE\n"+lines.join("\n")+"\nTOTAL: "+rupiah(total);
+ document.getElementById("summary").innerHTML="<b>Ringkasan pesanan:</b><br>"+txt.replaceAll("\n","<br>")+'<br><br><button class="btn" onclick="copySummary()">SALIN RINGKASAN</button>';
+ window.orderSummary=txt;
+}
+function copySummary(){navigator.clipboard?.writeText(window.orderSummary).then(()=>alert("Ringkasan pesanan berhasil disalin.")).catch(()=>alert(window.orderSummary));}
+renderProducts();updateCart();
+</script>
+</body></html>
